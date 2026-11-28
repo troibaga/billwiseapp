@@ -27,7 +27,7 @@ function currentView() {
 
 function LoadingPage({ message }: { message: string }) {
   return <main className="session-loading" role="status">
-    <img src="/icons/billsort-192.png" width="48" height="48" alt="" />
+    <img src="/icons/billwise-mark.png" width="48" height="48" alt="" />
     <span>{message}</span>
   </main>;
 }

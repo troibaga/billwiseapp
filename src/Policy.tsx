@@ -18,7 +18,7 @@ export function Policy({ privacy }: { privacy: boolean }) {
 
   return <div className="account-page">
     <header><div className="account-bar">
-      <a className="brand" href="/"><img width="42" height="42" src="/icons/billsort-192.png" alt="" />BillWise</a>
+      <a className="brand" href="/"><img width="42" height="42" src="/icons/billwise-mark.png" alt="" />BillWise</a>
       <a href="#app">Open app</a>
     </div></header>
     <main key={title} className="policy-main page-enter"><article className="account-card policy-copy">

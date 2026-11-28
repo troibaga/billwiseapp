@@ -3,7 +3,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 
 // Vite inlines the planner JS and CSS. APK releases stay online-only.
 const manifest = JSON.parse(await readFile('dist/manifest.webmanifest', 'utf8'));
-const urls = [...new Set(['/index.html', '/manifest.webmanifest', '/icons/apple-touch-icon.png',
+const urls = [...new Set(['/index.html', '/manifest.webmanifest', '/icons/apple-touch-icon.png', '/icons/billwise-mark.png',
   ...manifest.icons.map(icon => icon.src)])];
 const worker = await readFile('scripts/service-worker.js', 'utf8');
 const digest = createHash('sha256').update(worker);

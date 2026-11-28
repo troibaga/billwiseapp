@@ -77,7 +77,7 @@ export function App({ plan, store }: { plan: Plan; store: AccountPlan }) {
   return (
     <>
       <header><div className="bar">
-        <a className="brand" href="#overview" aria-label="BillWise overview"><img width="42" height="42" src="/icons/billsort-192.png" alt="" />BillWise</a>
+        <a className="brand" href="#overview" aria-label="BillWise overview"><img width="42" height="42" src="/icons/billwise-mark.png" alt="" />BillWise</a>
         <nav aria-label="Main navigation">
           {Object.entries(pages).map(([name, [title]]) =>
             <a key={name} href={'#' + name} aria-current={page === name ? 'page' : undefined}>{title}</a>)}
