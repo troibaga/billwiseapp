@@ -7,7 +7,6 @@
 .install-header { background: #fff; border-bottom: 1px solid var(--border); }
 .install-bar, .install-links, .install-actions, .install-action { display: flex; align-items: center; }
 .install-bar { min-height: 76px; justify-content: space-between; gap: 16px; }
-.install-bar .brand { gap: 6px; font-size: 1.55rem; }
 .install-links { gap: 27px; font-size: .94rem; font-weight: 600; }
 .install-links a:first-child:hover, .apk-status a:hover { color: var(--blue); }
 .web-link { border: 1px solid #cbd2e0; border-radius: 9px; background: #fff; padding: 10px 17px; }

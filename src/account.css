@@ -1,6 +1,6 @@
 .account-page { min-height: 100dvh; background: #f6f8fd; }
 .account-bar { margin: auto; width: min(1184px, calc(100% - 40px)); min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.account-bar > a:last-child { color: var(--blue); font-weight: 600; }
+.account-bar > a:not(.brand) { color: var(--blue); font-weight: 600; }
 .account-main { width: min(440px, calc(100% - 32px)); padding-block: clamp(32px, 9vh, 96px); }
 .account-card { background: white; border: 1px solid var(--border); border-radius: 18px; padding: clamp(22px, 5vw, 36px); box-shadow: 0 12px 36px #2b3e7410; }
 .account-card h1 { font-size: clamp(1.8rem, 5vw, 2.15rem); margin-bottom: 24px; }

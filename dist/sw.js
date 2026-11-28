@@ -1,5 +1,5 @@
-const cacheName = "billsort-shell-6998a47395428f67";
-const shellUrls = ["/index.html","/manifest.webmanifest","/icons/apple-touch-icon.png","/icons/billwise-mark.png","/icons/billsort-192.png","/icons/billsort-512.png"];
+const cacheName = "billsort-shell-cfdf39e1ba69bb46";
+const shellUrls = ["/index.html","/manifest.webmanifest","/favicon.ico","/icons/apple-touch-icon.png","/icons/billwise-mark.png","/icons/billsort-192.png","/icons/billsort-512.png"];
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
