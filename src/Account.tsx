@@ -3,7 +3,7 @@ import { isAuthError } from '@supabase/supabase-js';
 import type { AccountIdentity } from './useAccountSession';
 import { PolicyLinks } from './Policy';
 import { auth, callbackUrl } from './auth';
-import { isDarkMode, setDarkMode, subscribeTheme } from './theme';
+import { isDarkMode, subscribeTheme } from './theme';
 import './account.css';
 
 const messages: Record<string, string> = {
@@ -13,8 +13,9 @@ const messages: Record<string, string> = {
   over_request_rate_limit: 'Too many attempts. Try again later.',
 };
 
-export function Account({ signup, user, initialError, verificationError }: {
+export function Account({ signup, user, initialError, verificationError, onTheme }: {
   signup: boolean; user: AccountIdentity | null; initialError: string; verificationError: string;
+  onTheme?: (dark: boolean) => void;
 }) {
   const [pending, setPending] = useState<'email' | 'google' | 'logout' | null>(null);
   const busy = pending !== null;
@@ -95,9 +96,9 @@ export function Account({ signup, user, initialError, verificationError }: {
         <h1 id="account-title">{title}</h1>
         {user ? <>
           <p className="account-identity">{user.email}</p>
-          <p>Your bill plan is stored in this browser.</p>
+          <p>Your plan and theme sync with this account across devices.</p>
           <button type="button" role="switch" className="theme-switch"
-            aria-checked={dark} onClick={() => setDarkMode(!dark)}>
+            aria-checked={dark} onClick={() => onTheme?.(!dark)}>
             Dark mode <span className="switch-track" aria-hidden="true" />
           </button>
           <button className="secondary" disabled={busy} data-pending={pending === 'logout'} onClick={logout}>

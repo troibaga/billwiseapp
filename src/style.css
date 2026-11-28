@@ -66,3 +66,5 @@ dialog input[type="date"]::-webkit-date-and-time-value {
 .other-income legend { padding-inline: 4px; color: var(--muted); font-size: .875rem; }
 .other-income > button { margin-top: 8px; }
 .income-name { overflow-wrap: anywhere; }
+.sync-status { padding: 8px 16px; text-align: center; color: var(--ink); border-bottom: 1px solid var(--border); }
+.sync-status button { margin-inline-start: 12px; }

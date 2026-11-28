@@ -4,9 +4,10 @@ const url = import.meta.env.VITE_SUPABASE_URL;
 const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
 // BillWise uses hash routes. Finish the PKCE exchange explicitly before routing.
-export const auth = url && key
-  ? createClient(url, key, { auth: { flowType: 'pkce', detectSessionInUrl: false } }).auth
+export const database = url && key
+  ? createClient(url, key, { auth: { flowType: 'pkce', detectSessionInUrl: false } })
   : null;
+export const auth = database?.auth ?? null;
 
 export const callbackUrl = new URL('/?auth=callback', window.location.origin).href;
 

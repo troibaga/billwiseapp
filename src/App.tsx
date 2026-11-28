@@ -6,7 +6,7 @@ import { BillEditor, ScheduleEditor } from './Editors';
 import { Icon } from './Icon';
 import { calculate, formatDate, installments, period, today } from './planner';
 import type { Bill, Plan } from './planner';
-import { loadPlan, planStorageKey } from './storage';
+import type { AccountPlan } from './accountPlan';
 import { lockPlannerZoom } from './plannerViewport';
 
 const pages = {
@@ -22,10 +22,8 @@ function currentPage(): keyof typeof pages {
 
 type Editor = { type: 'bill'; bill?: Bill } | { type: 'schedule' } | null;
 
-export function App({ userId }: { userId: string }) {
+export function App({ plan, store }: { plan: Plan; store: AccountPlan }) {
   useLayoutEffect(lockPlannerZoom, []);
-  const storageKey = planStorageKey(userId);
-  const [plan, setPlan] = useState(() => loadPlan(storageKey));
   const [page, setPage] = useState(currentPage);
   const [on, setOn] = useState(today);
   const [editor, setEditor] = useState<Editor>(null);
@@ -44,13 +42,6 @@ export function App({ userId }: { userId: string }) {
     };
   }, []);
 
-  // Anchor the sample bill dates on the first visit, even before the user edits them.
-  useEffect(() => {
-    try {
-      if (localStorage.getItem(storageKey) === null) localStorage.setItem(storageKey, JSON.stringify(plan));
-    } catch { /* Keep the plan available in memory. */ }
-  }, [plan, storageKey]);
-
   useEffect(() => {
     if (!notice) return;
     const timer = window.setTimeout(() => setNotice(null), 3900);
@@ -64,15 +55,10 @@ export function App({ userId }: { userId: string }) {
   const editBill = (bill: Bill) => setEditor({ type: 'bill', bill });
 
   function commit(next: Plan, message: string) {
-    setPlan(next);
+    store.save(plan, next);
     setEditor(null);
     setOn(today());
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(next));
-      setNotice({ text: message });
-    } catch {
-      setNotice({ text: 'Changes apply to this session. Browser storage is unavailable.' });
-    }
+    setNotice({ text: message });
   }
 
   function saveBill(bill: Bill) {

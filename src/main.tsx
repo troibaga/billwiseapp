@@ -2,6 +2,8 @@ import { createRoot } from 'react-dom/client';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { finishAuthCallback } from './auth';
 import { useAccountSession } from './useAccountSession';
+import type { AccountIdentity } from './useAccountSession';
+import { AccountPlan } from './accountPlan';
 import { Policy } from './Policy';
 import { Account } from './Account';
 import { App } from './App';
@@ -30,6 +32,19 @@ function LoadingPage({ message }: { message: string }) {
   </main>;
 }
 
+function Workspace({ user, account }: { user: AccountIdentity; account: boolean }) {
+  const [store] = useState(() => new AccountPlan(user.id));
+  const { plan, status } = useSyncExternalStore(store.subscribe, store.read);
+  useEffect(store.start, [store]);
+  return <>
+    {status && <div className="sync-status" role="status">{status}
+      {status.includes('unavailable') && <button className="secondary" onClick={store.sync}>Retry sync</button>}
+    </div>}
+    {account ? <Account user={user} signup={false} verificationError="" initialError="" onTheme={store.saveTheme} />
+      : <App plan={plan} store={store} />}
+  </>;
+}
+
 function Entry({ callbackError }: { callbackError: string }) {
   const view = useSyncExternalStore(subscribe, currentView);
   const [initialError, setInitialError] = useState(callbackError);
@@ -49,7 +64,7 @@ function Entry({ callbackError }: { callbackError: string }) {
   if (view === 'landing') return <Landing />;
   if (view === '#terms' || view === '#privacy') return <Policy privacy={view === '#privacy'} />;
   if (user === undefined || destination) return <LoadingPage message="Opening BillWise…" />;
-  if (view === 'planner' && user) return <App key={user.id} userId={user.id} />;
+  if (user) return <Workspace key={user.id} user={user} account={view === '#account'} />;
   return <Account key={view} signup={view === '#signup'} user={user}
     verificationError={verificationError} initialError={initialError} />;
 }

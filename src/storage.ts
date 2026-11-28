@@ -53,14 +53,16 @@ function validBill(b: unknown): b is Bill {
       && (b.monthly.until === undefined || date(String(b.monthly.until) + '-01'))));
 }
 
+export function validPlan(data: unknown): data is Plan {
+  return record(data) && validSettings(data.settings) && Array.isArray(data.bills) && data.bills.every(validBill);
+}
+
 export function loadPlan(storageKey: string): Plan {
   try {
     const raw = localStorage.getItem(storageKey);
     if (raw !== null) {
       const data: unknown = JSON.parse(raw);
-      if (record(data) && validSettings(data.settings) && Array.isArray(data.bills) && data.bills.every(validBill)) {
-        return { settings: data.settings, bills: data.bills };
-      }
+      if (validPlan(data)) return data;
     }
   } catch { /* Storage may be unavailable in private browsing. */ }
   return sample();

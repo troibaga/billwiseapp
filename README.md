@@ -12,7 +12,7 @@ the verified session remains valid. Session verification or renewal may need a c
 ### Connect account sign-in
 
 Signed-out visitors go to `/#login`. Choose **Create an account** for `/#signup`.
-Each account has its own plan in this browser. The terms at `/#terms` and privacy
+Each account has its own synced plan and theme, with a local cache for offline use. The terms at `/#terms` and privacy
 policy at `/#privacy` are readable before signing in and from the account page.
 
 1. Open your Supabase project. From **Connect**, copy the project URL and
@@ -32,6 +32,16 @@ policy at `/#privacy` are readable before signing in and from the account page.
    `https://<your-app-host>/?auth=callback` for production.
 5. Restart Vite, open `/#login`, and test **Continue with Google** or email
    signup. For Vercel, set both public build variables there and redeploy.
+
+### Enable account sync
+
+Run `supabase/migrations/202611280001_account_plans.sql` once in the project's
+Supabase SQL Editor before deploying this version. It creates the account table
+and enforces per-user access with row-level security. Open the updated planner
+first on the device with the plan you want to import. Once an account plan
+exists, it takes priority over older browser copies. Offline edits retry on
+reconnection, focus, or **Retry sync**. Edits to different bills are combined;
+the last synced edit to the same bill wins.
 
 ### Publish the Android download
 

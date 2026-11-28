@@ -25,13 +25,13 @@ export function Policy({ privacy }: { privacy: boolean }) {
       <h1>{title}</h1>
       {privacy ? <>
         <h2>Your bills and pay schedule</h2>
-        <p>BillWise saves bill names, amounts, due dates, payment status and paycheck settings in this browser under your account ID. Your entries stay on this device. Another browser or device has its own plan.</p>
+        <p>BillWise stores your bills, payments, income sources, pay schedule and theme in Supabase under your account ID. Signing in to the same account on another device loads that plan. A local copy and pending edits are also kept in this browser.</p>
         <h2>Your sign-in information</h2>
-        <p>Supabase processes your email and sign-in credentials to authenticate you. If you choose Google, Google authenticates you and shares account information, including your email, with Supabase. BillWise uses your account ID to open your local plan and shows your email on the account page.</p>
+        <p>Supabase processes your email and sign-in credentials to authenticate you. If you choose Google, Google authenticates you and shares account information, including your email, with Supabase. BillWise uses your account ID to load your plan and shows your email on the account page.</p>
         <p>The browser stores session tokens so you can return while signed in. Logging out ends this browser’s session. Your saved plan stays here for your next visit.</p>
         <h2>Protecting and removing your data</h2>
         <p>Someone with access to your browser profile can inspect its local storage. Use a private device or a separate browser profile for sensitive bills, and log out when you finish.</p>
-        <p>You can edit or delete individual bills in the planner. Clearing BillWise site data in your browser removes all plans and sign-in information saved in that browser. Your Supabase account continues to exist.</p>
+        <p>You can edit or delete individual bills in the planner. Those changes sync to your account when connected. Clearing browser site data removes local copies and unsynced edits. Your synced account data remains available on your next login.</p>
         <p>Read the <a href="https://supabase.com/privacy">Supabase Privacy Policy</a> and <a href="https://policies.google.com/privacy">Google Privacy Policy</a> for details about those services.</p>
       </> : <>
         <h2>Using the planner</h2>
@@ -39,7 +39,7 @@ export function Policy({ privacy }: { privacy: boolean }) {
         <h2>Your account</h2>
         <p>Use an account you control. Keep your sign-in details private and enter only information you are entitled to store. BillWise requires a signed-in session to open a plan.</p>
         <h2>Your records</h2>
-        <p>Keep a separate copy of important records. BillWise stores your plan in this browser, and clearing site data or losing the device can erase your copy. The <a href="#privacy">privacy policy</a> explains how sign-in and storage work.</p>
+        <p>Keep a separate copy of important records. Clearing site data before your edits sync can erase pending changes. The <a href="#privacy">privacy policy</a> explains how sign-in and storage work.</p>
       </>}
       <PolicyLinks />
     </article></main>
