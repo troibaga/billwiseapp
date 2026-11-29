@@ -1,4 +1,4 @@
-const cacheName = "billsort-shell-a4e457be3cb4fade";
+const cacheName = "billsort-shell-1562285a6b678ca4";
 const shellUrls = ["/index.html","/manifest.webmanifest","/favicon.ico","/icons/apple-touch-icon.png","/icons/billwise-mark.png","/icons/billsort-192.png","/icons/billsort-512.png"];
 
 self.addEventListener('install', event => {

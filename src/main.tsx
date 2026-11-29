@@ -47,52 +47,55 @@ function Workspace({ user, account }: { user: AccountIdentity; account: boolean 
   </>;
 }
 
-function Entry({ callbackError, opening }: { callbackError: string; opening: boolean }) {
-  const view = useSyncExternalStore(subscribe, currentView);
+function Entry({ view, callbackError, opening }: { view: string; callbackError: string; opening: boolean }) {
   const [initialError, setInitialError] = useState(callbackError);
   useEffect(() => {
     if (view !== '#login') setInitialError('');
   }, [view]);
   const { user, verificationError } = useAccountSession();
-  const publicPage = view === 'landing' || view === '#privacy' || view === '#terms';
   let destination = '';
-  if (!publicPage && user !== undefined) {
+  if (user !== undefined) {
     if (!user && view !== '#login' && view !== '#signup') destination = '#login';
     if (user && ['#app', '#login', '#signup'].includes(view)) destination = '#overview';
   }
   useEffect(() => {
     if (destination) location.replace(destination);
   }, [destination]);
-  if (opening) return <LoadingPage message="Opening BillWise…" />;
-  if (view === 'landing') return <Landing />;
-  if (view === '#terms' || view === '#privacy') return <Policy privacy={view === '#privacy'} />;
-  if (user === undefined || destination) return <LoadingPage message="Opening BillWise…" />;
+  if (opening || user === undefined || destination) return <LoadingPage message="Opening BillWise…" />;
   if (user) return <Workspace key={user.id} user={user} account={view === '#account'} />;
   return <Account key={view} signup={view === '#signup'} user={user}
     verificationError={verificationError} initialError={initialError} />;
 }
 
-function Startup({ callback }: { callback: Promise<string> }) {
+function AppStartup({ view, callbackError }: { view: string; callbackError?: string }) {
   const [opening, setOpening] = useState(true);
-  const [callbackError, setCallbackError] = useState<string>();
 
   useEffect(() => {
     const timer = window.setTimeout(() => setOpening(false), OPENING_SCREEN_MS);
-    void callback.then(setCallbackError);
     return () => window.clearTimeout(timer);
-  }, [callback]);
+  }, []);
 
-  if (callbackError === undefined) {
-    const signingIn = new URLSearchParams(location.search).get('auth') === 'callback';
-    return <LoadingPage message={signingIn ? 'Finishing sign-in…' : 'Opening BillWise…'} />;
+  if (callbackError === undefined) return <LoadingPage message="Finishing sign-in…" />;
+  return <Entry view={view} callbackError={callbackError} opening={opening} />;
+}
+
+function Router({ callback }: { callback?: Promise<string> }) {
+  const view = useSyncExternalStore(subscribe, currentView);
+  const [callbackError, setCallbackError] = useState(callback ? undefined : '');
+  useEffect(() => { void callback?.then(setCallbackError); }, [callback]);
+
+  if (callbackError !== undefined) {
+    if (view === 'landing') return <Landing />;
+    if (view === '#terms' || view === '#privacy') return <Policy privacy={view === '#privacy'} />;
   }
-  return <Entry callbackError={callbackError} opening={opening} />;
+  return <AppStartup view={view} callbackError={callbackError} />;
 }
 
 initializeTheme();
 const root = document.getElementById('root');
 if (!root) throw new Error('Missing app container.');
-createRoot(root).render(<Startup callback={finishAuthCallback()} />);
+const callback = new URLSearchParams(location.search).get('auth') === 'callback' ? finishAuthCallback() : undefined;
+createRoot(root).render(<Router callback={callback} />);
 
 if (import.meta.env.PROD && window.isSecureContext && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
