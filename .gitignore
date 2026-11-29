@@ -1,3 +1,9 @@
 node_modules/
+dist-android/
+*.jks
+*.keystore
+*.p12
+key.properties
+keystore.properties
 .env.local
 .env.*.local

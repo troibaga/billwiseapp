@@ -1,0 +1,5 @@
+{
+  "appId": "app.vercel.billwiseapp",
+  "appName": "BillWise",
+  "webDir": "dist-android"
+}
