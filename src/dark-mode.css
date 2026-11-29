@@ -43,7 +43,7 @@
 [data-theme="dark"] .date-tile { border-color: #536991; }
 [data-theme="dark"] .date-tile b { background: #34496e; }
 [data-theme="dark"] .error { color: #ffaeb4; }
-[data-theme="dark"] :is(.danger, .urgent) { color: #ffbcc1; background: #4d2934; }
+[data-theme="dark"] .urgent { color: #ffbcc1; background: #4d2934; }
 [data-theme="dark"] .soon { color: #f5d79c; background: #443923; }
 [data-theme="dark"] .later { color: #d2ddf3; background: #303e54; }
 [data-theme="dark"] :is(.paid, .guide-icon.android) { color: #ace9cb; background: #233f36; }

@@ -12,6 +12,8 @@ import { initializeTheme } from './theme';
 import './style.css';
 import './dark-mode.css';
 
+const OPENING_SCREEN_MS = 2_000;
+
 function subscribe(callback: () => void) {
   window.addEventListener('hashchange', callback);
   return () => window.removeEventListener('hashchange', callback);
@@ -27,7 +29,7 @@ function currentView() {
 
 function LoadingPage({ message }: { message: string }) {
   return <main className="session-loading" role="status">
-    <img src="/icons/billwise-mark.png" width="48" height="48" alt="" />
+    <img src="/icons/billwise-mark.png" width="75" height="75" alt="" />
     <span>{message}</span>
   </main>;
 }
@@ -45,7 +47,7 @@ function Workspace({ user, account }: { user: AccountIdentity; account: boolean 
   </>;
 }
 
-function Entry({ callbackError }: { callbackError: string }) {
+function Entry({ callbackError, opening }: { callbackError: string; opening: boolean }) {
   const view = useSyncExternalStore(subscribe, currentView);
   const [initialError, setInitialError] = useState(callbackError);
   useEffect(() => {
@@ -61,6 +63,7 @@ function Entry({ callbackError }: { callbackError: string }) {
   useEffect(() => {
     if (destination) location.replace(destination);
   }, [destination]);
+  if (opening) return <LoadingPage message="Opening BillWise…" />;
   if (view === 'landing') return <Landing />;
   if (view === '#terms' || view === '#privacy') return <Policy privacy={view === '#privacy'} />;
   if (user === undefined || destination) return <LoadingPage message="Opening BillWise…" />;
@@ -69,14 +72,27 @@ function Entry({ callbackError }: { callbackError: string }) {
     verificationError={verificationError} initialError={initialError} />;
 }
 
+function Startup({ callback }: { callback: Promise<string> }) {
+  const [opening, setOpening] = useState(true);
+  const [callbackError, setCallbackError] = useState<string>();
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setOpening(false), OPENING_SCREEN_MS);
+    void callback.then(setCallbackError);
+    return () => window.clearTimeout(timer);
+  }, [callback]);
+
+  if (callbackError === undefined) {
+    const signingIn = new URLSearchParams(location.search).get('auth') === 'callback';
+    return <LoadingPage message={signingIn ? 'Finishing sign-in…' : 'Opening BillWise…'} />;
+  }
+  return <Entry callbackError={callbackError} opening={opening} />;
+}
+
 initializeTheme();
 const root = document.getElementById('root');
 if (!root) throw new Error('Missing app container.');
-const app = createRoot(root);
-if (new URLSearchParams(location.search).get('auth') === 'callback') {
-  app.render(<LoadingPage message="Finishing sign-in…" />);
-}
-void finishAuthCallback().then(error => app.render(<Entry callbackError={error} />));
+createRoot(root).render(<Startup callback={finishAuthCallback()} />);
 
 if (import.meta.env.PROD && window.isSecureContext && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {

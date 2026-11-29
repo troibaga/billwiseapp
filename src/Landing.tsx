@@ -54,7 +54,7 @@ export function Landing() {
 
   return <div className="install-page">
     <header className="install-header"><div className="install-wrap install-bar">
-      <a className="brand" href="/" aria-label="BillWise home"><img src="/icons/billwise-mark.png" width="42" height="42" alt="" />BillWise</a>
+      <a className="brand" href="/" aria-label="BillWise home"><img src="/icons/billwise-mark.png" width="35" height="35" alt="" />BillWise</a>
       <div className="install-links"><a href="#installation">Installation guide</a><a className="web-link" href="/#app">Open web app</a></div>
     </div></header>
     <main className="install-wrap install-main page-enter">

@@ -90,7 +90,9 @@ export function BillEditor({ bill, today, currency, cutoff, onClose, onSave, onD
         <div className="action-row">
           {bill ? <>
             <button type="button" className="danger" onClick={() => setConfirmDelete(true)}>Delete</button>
-            <button type="button" className="secondary" onClick={() => onTogglePaid(bill)}>{bill.paidOn ? 'Mark unpaid' : 'Mark paid'}</button>
+            <button type="button" className={bill.paidOn ? 'mark-unpaid' : 'mark-paid'} onClick={() => onTogglePaid(bill)}>
+              {bill.paidOn ? 'Mark unpaid' : 'Mark paid'}
+            </button>
           </> : <button type="button" className="secondary" onClick={onClose}>Cancel</button>}
           <button className="primary">{bill ? 'Save changes' : 'Add bill'}</button>
         </div>
@@ -145,7 +147,7 @@ export function ScheduleEditor({ settings, onSave, onClose }: ScheduleEditorProp
               maxLength={80} placeholder="e.g. Tutoring" required /></label>
             <label>Amount per cutoff<input name={'source-amount-' + source.id} type="number" inputMode="decimal"
               min="0.01" max="999999999" step="0.01" required defaultValue={source.amount ? source.amount / 100 : ''} /></label>
-            <button type="button" className="secondary" aria-label={'Remove income source ' + (index + 1)}
+            <button type="button" className="danger" aria-label={'Remove income source ' + (index + 1)}
               onClick={() => setSources(current => current.filter(item => item.id !== source.id))}>Remove</button>
           </fieldset>)}
           <button type="button" className="secondary" onClick={() => setSources(current =>

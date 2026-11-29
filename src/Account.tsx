@@ -88,7 +88,7 @@ export function Account({ signup, user, initialError, verificationError, onTheme
 
   return <div className="account-page">
     <header><div className="account-bar">
-      <a className="brand" href={user ? '#overview' : '/'}><img width="42" height="42" src="/icons/billwise-mark.png" alt="" />BillWise</a>
+      <a className="brand" href={user ? '#overview' : '/'}><img width="35" height="35" src="/icons/billwise-mark.png" alt="" />BillWise</a>
       {user && <a href="#overview">Back to planner</a>}
     </div></header>
     <main className="account-main page-enter">

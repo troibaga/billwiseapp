@@ -1,4 +1,3 @@
-import { Fragment } from 'react';
 import { formatDate, frequencies, money, periodLabel, scheduleText, shortDate } from './planner';
 import type { Cutoff, Settings } from './planner';
 import { Icon } from './Icon';
@@ -60,13 +59,17 @@ export function ScheduleDetails({ cutoff, settings, onEdit }: SummaryProps) {
     <section id="schedule" aria-label="Pay schedule"><article className="schedule-detail">
       <div className="panel-top"><h2>Salary settings</h2><button className="secondary" onClick={onEdit}><Icon name="edit" />Edit schedule</button></div>
       <dl>
-        <dt>Primary salary per cutoff</dt><dd>{money(settings.salary, settings.currency)}</dd>
-        {settings.incomeSources?.map(source => <Fragment key={source.id}>
-          <dt className="income-name">{source.name}</dt><dd>{money(source.amount, settings.currency)}</dd>
-        </Fragment>)}
-        {!!settings.incomeSources?.length && <><dt>Total income per cutoff</dt><dd>{money(cutoff.income, settings.currency)}</dd></>}
-        {rows.map(([label, value]) => <Fragment key={label}><dt>{label}</dt><dd>{value}</dd></Fragment>)}
+        <ScheduleRow label="Primary salary per cutoff" value={money(settings.salary, settings.currency)} />
+        {settings.incomeSources?.map(source => (
+          <ScheduleRow key={source.id} label={source.name} value={money(source.amount, settings.currency)} />
+        ))}
+        {!!settings.incomeSources?.length && <ScheduleRow label="Total income per cutoff" value={money(cutoff.income, settings.currency)} />}
+        {rows.map(([label, value]) => <ScheduleRow key={label} label={label} value={value} />)}
       </dl>
     </article></section>
   );
+}
+
+function ScheduleRow({ label, value }: { label: string; value: string }) {
+  return <div className="schedule-row"><dt>{label}</dt><dd>{value}</dd></div>;
 }
